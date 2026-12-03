@@ -22,6 +22,10 @@ Ran a converged H.323 voice/video environment; worked on ViDeNet and VCONS Falco
 
 AT&T (Network Support Engineer), HCL (remote desktop services), Connexion Technologies (voice/video/data), Duke University Medical Center (departmental IT manager; desktop support), Infosystems Technology (consultant).
 
+## AI agentic development — autonomous multi-agent coding crew (Nov 2026–present)
+
+Designed, built, and operates an autonomous multi-agent coding crew (Planner → Builder → Reviewer → Merger) on the Microsoft Agent Framework in Python, running on Microsoft Foundry models (GPT-6.2 Sol) hosted on Azure Container Apps. The crew takes GitHub issues to merged, deployed PRs with no human intervention: it plans, builds, reviews its own work, fixes its own CI failures and stalls, and merges — with ledger-based spend tracking (per-task caps, hard budget stop) and a deterministic rollback watch on every deploy. Operates it daily at a hard pace (one night: six merges, four fully green deploys). Public repo: github.com/warni001/agent-crew.
+
 ## Current work
 
 Building an open portfolio project: a Python Microsoft Teams bot framework on Azure (Bot Service, Key Vault, OpenTelemetry → Azure Monitor) with a public WebChat demo — the bot you're talking to now.
@@ -32,4 +36,4 @@ Phillips Exeter Academy, class of 1997. ITIL certified.
 
 ## Representative technical environment
 
-Python, Perl, PowerShell, Bash; Azure, Kubernetes, Rancher, Docker, Helm, Bicep; Jenkins, GitHub Actions; Ansible, Itential; Cisco IOS/IOS-XE, JunOS; ServiceNow, Remedy; Wireshark, Corvil.
+Python, Perl, PowerShell, Bash; Azure, Microsoft Foundry, Agent Framework, Kubernetes, Rancher, Docker, Helm, Bicep; Jenkins, GitHub Actions; Ansible, Itential; Cisco IOS/IOS-XE, JunOS; ServiceNow, Remedy; Wireshark, Corvil.
