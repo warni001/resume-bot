@@ -37,3 +37,35 @@ Phillips Exeter Academy, class of 1997. ITIL certified.
 ## Representative technical environment
 
 Python, Perl, PowerShell, Bash; Azure, Microsoft Foundry, Agent Framework, Kubernetes, Rancher, Docker, Helm, Bicep; Jenkins, GitHub Actions; Ansible, Itential; Cisco IOS/IOS-XE, JunOS; ServiceNow, Remedy; Wireshark, Corvil.
+
+## Raw notes — Lumen stories (Dec 5, 2026; to clean up)
+
+Raw material from John's own telling, not yet edited into resume form.
+
+### The master logfile beast — APAC night shift
+
+On the APAC night shift he built alerts on everything in the master network logfile on the main aggregation jump host — all the alarms fed into one huge text file, with regex loops built in, compiled Perl. About 25,000 new lines per loop, which took a couple of seconds to run. He didn't nice the cron job for about 2 years, until a sysadmin said they noticed he was pegging the CPU all the time — everything was still working, they were just wondering why. He threw `nice` in front of it and no one ever said anything again.
+
+No one noticed — that's the kicker. He was afraid for the first few months that the other shoe was going to drop at any moment. When they finally did come calling, he already knew the folks in question from all his tooling around, and they were sheepish because they knew how it reflected on them — he was like "yeah, I've been doing that for years." All they asked was "would you mind giving it a lower priority" — never even asked what he was doing it for.
+
+Correction from John: that wasn't the language's fault, that was sloppy sysadmins on a jump box used primarily to run scripts by whoever. That freedom drove a lot of innovation — but some pretty important things lived on that box. He was scanning all the alarms, but they were one group in the company and not a huge one.
+
+Working nights on the desk was like being in the military: a whole lot of waiting followed by interludes of terrifying intensity. He was cool — the worst events were ones he had handled before an auto ticket even cut. He knew about the outage before the CUSTOMER did.
+
+### The diagnostic workflow — MPLS / RSVP-TE fault isolation
+
+He needed his diagnostic data NOW. First he caught the MPLS tunnel down alarms, then referenced an RSVP-TE trace that captured all the routers and interfaces — it rescanned when the stable tunnel path went down, so even if the tunnel was unlocked and came back up on a different path he could both monitor that and check for any single point of failure — to check for interface up/down events that matched on the locked path (they had red/blue locked-down paths for resiliency), and checked a table of impacted customer services. So he had everything he needed to escalate to the NOC, tell them it was impacting the financial network so to handle as a P1, and notify the customer of the outage complete with impacts and instant fault isolation.
+
+### PDN product for LSEG — deep integration
+
+With the PDN product for LSEG (London Stock Exchange Group), he helped design the alarming and set up integration to their alarm management system — they emitted JSON detailing the outage concurrently with their own alarming, plus extra monitoring designed just for them.
+
+Deep integration = sticky customers. That contract will last the lifetime of that LSEG product.
+
+LSEG had a 10-minute SLA to notify their customers of any impacting outage, from the incident start time. Only their integration made that possible, and they had contracts with their customers before the product even got built. The whole product would have failed in a costly legal rain of fire if not for what they did for them.
+
+It took a year and a half satisfying them between dev work (pretty short really) and collaborative testing (forever).
+
+Origin: when they first came to senior management they were told it couldn't be done. The EPM (Enhanced Performance Monitoring) guys and John talked about it and spitballed how it could be done, and then fought management until they accepted that maybe it could be, and only then was the customer told they'd negotiate on price but they could do it. They enlisted the customer to force management to accept their plan. $20M+ in MRR talks pretty loud.
+
+It was a sweet sweet victory, and a huge part of what got him noticed by the transformation group in Advanced Services — one of the things, not the only one.
